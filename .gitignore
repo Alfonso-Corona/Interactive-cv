@@ -5,6 +5,9 @@ node_modules
 dist
 dist-ssr
 
+# Source documents
+*.pdf
+
 # Local env and editor files
 *.local
 .env

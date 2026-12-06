@@ -1,5 +1,5 @@
 import { profile, stats } from '../data/cv'
-import { ArrowDownIcon, MailIcon, MapPinIcon, PrinterIcon } from './icons'
+import { ArrowDownIcon, MailIcon, PhoneIcon, PrinterIcon } from './icons'
 
 export function Hero() {
   return (
@@ -8,25 +8,25 @@ export function Hero() {
         <div className="hero-copy">
           <p className="status">
             <span className="status-dot" aria-hidden="true" />
-            {profile.availability}
+            5 años de experiencia
           </p>
 
           <h1 id="hero-title">
-            Hi, I&apos;m <span className="gradient-text">{profile.name}</span>.
+            Hola, soy <span className="gradient-text">{profile.displayName}</span>.
             <br />
-            I build thoughtful web experiences.
+            {profile.role}.
           </h1>
 
           <p className="lead">{profile.tagline}</p>
 
           <div className="hero-actions">
             <a className="button primary" href="#projects">
-              View my work
+              Ver proyectos
               <ArrowDownIcon />
             </a>
             <button type="button" className="button ghost" onClick={() => window.print()}>
               <PrinterIcon />
-              Download CV
+              Descargar CV
             </button>
           </div>
 
@@ -40,13 +40,13 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="hero-card" aria-label="Profile at a glance">
+        <aside className="hero-card" aria-label="Perfil profesional">
           <div className="profile-card">
             <div className="profile-top">
               <div className="avatar" aria-hidden="true">
                 {profile.initials}
               </div>
-              <span className="badge">Frontend</span>
+              <span className="badge">Full Stack</span>
             </div>
 
             <p className="profile-name">{profile.name}</p>
@@ -54,24 +54,24 @@ export function Hero() {
 
             <ul className="profile-details">
               <li>
-                <MapPinIcon />
-                {profile.location}
-              </li>
-              <li>
                 <MailIcon />
                 {profile.email}
+              </li>
+              <li>
+                <PhoneIcon />
+                {profile.phone}
               </li>
             </ul>
 
             <div className="profile-divider" />
 
-            <p className="profile-label">Currently</p>
+            <p className="profile-label">Actualmente</p>
             <p className="profile-current">{profile.currently}</p>
 
             <div className="profile-stack">
               <span>TypeScript</span>
               <span>React</span>
-              <span>Design systems</span>
+              <span>LitElement</span>
             </div>
           </div>
         </aside>

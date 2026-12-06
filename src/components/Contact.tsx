@@ -1,21 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, socials } from '../data/cv'
-import type { SocialLink } from '../data/cv'
+import { education, languages, profile } from '../data/cv'
 import { SectionHeading } from './SectionHeading'
-import {
-  ArrowUpRightIcon,
-  CheckIcon,
-  CopyIcon,
-  GitHubIcon,
-  LinkedInIcon,
-} from './icons'
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, PhoneIcon } from './icons'
 
 type CopyState = 'idle' | 'copied' | 'error'
-
-function SocialIcon({ icon }: { icon: SocialLink['icon'] }) {
-  if (icon === 'github') return <GitHubIcon />
-  return <LinkedInIcon />
-}
 
 export function Contact() {
   const [copyState, setCopyState] = useState<CopyState>('idle')
@@ -42,9 +30,9 @@ export function Contact() {
         <div className="contact-card">
           <div className="contact-main">
             <SectionHeading
-              eyebrow="05 — Contact"
-              title="Let's build something good."
-              description="I'm open to senior frontend roles and interesting collaborations. Email is the quickest way to reach me."
+              eyebrow="05 — Contacto"
+              title="Contacto"
+              description="Escríbeme por correo o llámame."
               titleId="contact-title"
             />
 
@@ -53,47 +41,49 @@ export function Contact() {
               <ArrowUpRightIcon />
             </a>
 
+            <a
+              className="contact-phone"
+              href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+            >
+              <PhoneIcon />
+              {profile.phone}
+            </a>
+
             <div className="contact-actions">
               <button type="button" className="button ghost" onClick={copyEmail}>
                 {copyState === 'copied' ? <CheckIcon /> : <CopyIcon />}
                 {copyState === 'copied'
-                  ? 'Copied!'
+                  ? 'Copiado'
                   : copyState === 'error'
-                    ? 'Copy failed'
-                    : 'Copy email'}
+                    ? 'Error al copiar'
+                    : 'Copiar correo'}
               </button>
             </div>
 
             <p className="copy-status" role="status" aria-live="polite">
-              {copyState === 'copied' && 'Email address copied to clipboard.'}
-              {copyState === 'error' && `Could not copy automatically — ${profile.email}`}
+              {copyState === 'copied' && 'Correo copiado al portapapeles.'}
+              {copyState === 'error' && `No se pudo copiar: ${profile.email}`}
             </p>
           </div>
 
           <aside className="contact-side">
-            <p className="contact-label">Elsewhere</p>
-            <ul className="social-list">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${social.label} — ${social.handle}`}
-                  >
-                    <SocialIcon icon={social.icon} />
-                    {social.label}
-                    <span className="social-handle">{social.handle}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="contact-label">Formación</p>
+            <p className="contact-value">{education.degree}</p>
+            <p className="contact-note">
+              {education.school} · {education.period}
+            </p>
 
             <div className="contact-divider" />
 
-            <p className="contact-label">Based in</p>
-            <p className="contact-value">{profile.location}</p>
-            <p className="contact-note">Remote-friendly · CET timezone</p>
+            <p className="contact-label">Idiomas</p>
+            <ul className="contact-list">
+              {languages.map((language) => (
+                <li key={language.name}>
+                  <span>{language.name}</span>
+                  <strong>{language.level}</strong>
+                </li>
+              ))}
+            </ul>
           </aside>
         </div>
       </div>

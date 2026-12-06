@@ -11,7 +11,7 @@ type HeaderProps = {
 
 export function Header({ theme, activeSection, onToggleTheme }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const nextTheme = theme === 'dark' ? 'light' : 'dark'
+  const nextTheme = theme === 'dark' ? 'claro' : 'oscuro'
 
   useEffect(() => {
     if (!menuOpen) return
@@ -27,14 +27,14 @@ export function Header({ theme, activeSection, onToggleTheme }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#top" aria-label={`${profile.name} — back to top`}>
+        <a className="brand" href="#top" aria-label={`${profile.name}, volver arriba`}>
           <span className="brand-mark" aria-hidden="true">
             {profile.initials}
           </span>
-          <span>{profile.handle}</span>
+          <span>{profile.displayName}</span>
         </a>
 
-        <nav className="header-nav" aria-label="Primary">
+        <nav className="header-nav" aria-label="Navegación principal">
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -51,8 +51,8 @@ export function Header({ theme, activeSection, onToggleTheme }: HeaderProps) {
             type="button"
             className="icon-button"
             onClick={onToggleTheme}
-            aria-label={`Switch to ${nextTheme} theme`}
-            title={`Switch to ${nextTheme} theme`}
+            aria-label={`Cambiar al tema ${nextTheme}`}
+            title={`Cambiar al tema ${nextTheme}`}
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -62,7 +62,7 @@ export function Header({ theme, activeSection, onToggleTheme }: HeaderProps) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -70,7 +70,7 @@ export function Header({ theme, activeSection, onToggleTheme }: HeaderProps) {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-nav" className="mobile-nav container" aria-label="Mobile">
+        <nav id="mobile-nav" className="mobile-nav container" aria-label="Navegación móvil">
           {navItems.map((item) => (
             <a
               key={item.id}

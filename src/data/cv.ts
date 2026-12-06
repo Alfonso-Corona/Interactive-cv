@@ -7,7 +7,6 @@ export type Experience = {
   id: string
   role: string
   company: string
-  location: string
   start: string
   end: string
   summary: string
@@ -24,186 +23,211 @@ export type Project = {
   id: string
   title: string
   description: string
-  year: string
   tags: string[]
-  url?: string
-}
-
-export type SocialLink = {
-  label: string
-  handle: string
-  href: string
-  icon: 'github' | 'linkedin'
 }
 
 export const profile = {
-  name: 'Jordan Avery',
-  initials: 'JA',
-  handle: 'jordan.avery',
-  role: 'Senior Frontend Engineer',
-  location: 'Berlin, Germany',
-  email: 'hello@jordanavery.dev',
-  availability: 'Open to new opportunities',
+  name: 'Alfonso Corona Ramírez',
+  displayName: 'Alfonso Corona',
+  initials: 'AC',
+  role: 'Desarrollador Full Stack',
+  email: 'coronaalfonsor@gmail.com',
+  phone: '55 4110 7345',
   tagline:
-    'I turn complex problems into fast, accessible interfaces that people actually enjoy using.',
-  currently: 'Leading the design system at Northwind Labs',
+    'Especializado en crear experiencias digitales con HTML, CSS, JavaScript, TypeScript, React, PHP y LitElement.',
+  currently: 'Desarrollador Frontend Semi Senior en SNGULAR',
   summary: [
-    'I’m a senior frontend engineer with 8+ years of experience building products for startups and scale-ups. I care about the details that make software feel effortless: clear structure, thoughtful interaction, and performance that holds up on real devices.',
-    'Most of my work happens in TypeScript and React, with a soft spot for design systems, accessibility, and the bridge between design and engineering. Outside of work you’ll find me hiking, sketching interfaces, or tinkering with side projects.',
+    'Desarrollador Full Stack con 5 años de experiencia en desarrollo web. Me especializo en crear experiencias digitales con HTML, CSS, JavaScript, TypeScript, React, PHP y LitElement.',
+    'He trabajado en el sector bancario y colaboro en proyectos creativos y multidisciplinarios. Busco soluciones que mejoren la usabilidad, la accesibilidad y la estética web, con compromiso por la mejora continua y la adopción de nuevas tecnologías.',
   ],
 }
 
 export const stats = [
-  { value: '8+', label: 'Years experience' },
-  { value: '40+', label: 'Projects shipped' },
-  { value: '5', label: 'Engineers mentored' },
+  { value: '5', label: 'Años de experiencia' },
+  { value: '5', label: 'Empresas' },
+  { value: '3', label: 'Proyectos destacados' },
 ]
 
 export const facts = [
-  { label: 'Location', value: 'Berlin, Germany' },
-  { label: 'Experience', value: '8+ years' },
-  { label: 'Focus', value: 'Frontend & design systems' },
-  { label: 'Languages', value: 'English, German' },
-  { label: 'Availability', value: 'Open to new work' },
+  { label: 'Experiencia', value: '5 años' },
+  { label: 'Especialidad', value: 'Desarrollo Full Stack' },
+  { label: 'Sector', value: 'Banca' },
+  { label: 'Formación', value: 'Ingeniería en Computación, UNAM' },
+  { label: 'Idiomas', value: 'Español nativo · Inglés B2' },
+  { label: 'Certificaciones', value: 'Scrum Team Member · LitElement' },
+]
+
+export const education = {
+  degree: 'Ingeniería en Computación',
+  school: 'FES Aragón, UNAM',
+  period: '2015 – 2021',
+}
+
+export const languages = [
+  { name: 'Español', level: 'Nativo' },
+  { name: 'Inglés', level: 'B2 (Upper Intermediate)' },
 ]
 
 export const navItems: NavItem[] = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'about', label: 'Sobre mí' },
+  { id: 'experience', label: 'Experiencia' },
+  { id: 'skills', label: 'Habilidades' },
+  { id: 'projects', label: 'Proyectos' },
+  { id: 'contact', label: 'Contacto' },
 ]
 
 export const experiences: Experience[] = [
   {
-    id: 'northwind',
-    role: 'Senior Frontend Engineer',
-    company: 'Northwind Labs',
-    location: 'Berlin, DE · Remote',
-    start: '2022',
-    end: 'Present',
-    summary:
-      'Frontend lead for a B2B analytics platform used by more than 30,000 people every week.',
+    id: 'sngular',
+    role: 'Desarrollador Frontend Semi Senior',
+    company: 'SNGULAR',
+    start: 'Febrero 2025',
+    end: 'Actualidad',
+    summary: 'Desarrollo frontend en proyectos de alta escala.',
     highlights: [
-      'Designed and shipped a shared component library across four product teams, cutting UI build time by roughly 40%.',
-      'Improved the main dashboard’s Largest Contentful Paint from 4.1s to 2.3s through code splitting, image strategy, and rendering fixes.',
-      'Introduced Playwright end-to-end tests and a CI quality gate, reducing production regressions by 60%.',
-      'Mentored five engineers and ran a fortnightly frontend guild focused on accessibility and performance.',
+      'Aplicación, modificación y comprensión de procesos para la creación e implementación de APIs REST.',
+      'Colaboración con equipos de UX/UI para la creación de plantillas en Figma y su posterior implementación mediante un catálogo de componentes reutilizables.',
+      'Migración de componentes basados en Polymer a LitElement, modernizando la arquitectura del frontend.',
+      'Creación de nuevos componentes LitElement siguiendo estándares de Web Components.',
+      'Elaboración de pruebas unitarias y documentación técnica.',
     ],
-    stack: ['TypeScript', 'React', 'Next.js', 'Vite', 'Playwright', 'Figma'],
+    stack: ['NodeJS', 'ReactJS', 'Microservicios', 'LitElement'],
   },
   {
-    id: 'brightside',
-    role: 'Frontend Engineer',
-    company: 'Brightside',
-    location: 'Amsterdam, NL',
-    start: '2019',
-    end: '2022',
+    id: 'babel',
+    role: 'Desarrollador Frontend',
+    company: 'BABEL',
+    start: 'Septiembre 2023',
+    end: 'Diciembre 2024',
     summary:
-      'Built customer-facing tools for a fintech platform serving small businesses across Europe.',
+      'Desarrollo frontend con JavaScript y LitElement en proyectos del sector bancario.',
     highlights: [
-      'Led the migration of a legacy JavaScript codebase to TypeScript, establishing types for 120+ API endpoints.',
-      'Rebuilt the onboarding flow, lifting completion rates by 18% and halving time-to-first-value.',
-      'Worked with design to take the product through WCAG 2.1 AA audits and fixed the highest-impact issues.',
-      'Reduced the production bundle by 30% with route-level splitting and smarter dependency choices.',
+      'Aplicación, modificación y comprensión de procesos para la creación e implementación de APIs.',
     ],
-    stack: ['React', 'TypeScript', 'Node.js', 'GraphQL', 'Jest', 'Storybook'],
+    stack: [
+      'NodeJS',
+      'PostgreSQL',
+      'PHP',
+      'ReactJS',
+      'Laravel',
+      'MySQL',
+      'Microservicios',
+      'LitElement',
+    ],
   },
   {
-    id: 'studio-kite',
-    role: 'Web Developer',
-    company: 'Studio Kite',
-    location: 'Utrecht, NL',
-    start: '2017',
-    end: '2019',
-    summary:
-      'Agency role delivering marketing sites and content platforms for cultural and nonprofit clients.',
+    id: 'cobama',
+    role: 'Desarrollador Fullstack',
+    company: 'COBAMA',
+    start: 'Junio 2023',
+    end: 'Septiembre 2023',
+    summary: 'Desarrollo fullstack de bases de datos, CRM y módulos web.',
     highlights: [
-      'Delivered 20+ responsive websites, from concept and CMS setup through launch and handover.',
-      'Created a reusable WordPress theme and block toolkit that cut project setup time by a week.',
-      'Added motion and interaction polish while keeping pages accessible and fast on low-end phones.',
+      'Administración de bases de datos con PostgreSQL.',
+      'Creación y mantenimiento de Stored Procedures (SP).',
+      'Mantenimiento de CRM y creación de módulos con CodeIgniter4 y PHP puro.',
+      'Creación y mantenimiento de componentes React y PHP.',
+      'Modificaciones en sitios desarrollados con Python y Django.',
     ],
-    stack: ['JavaScript', 'WordPress', 'SCSS', 'PHP', 'GSAP'],
+    stack: ['NodeJS', 'PHP', 'CodeIgniter', 'PostgreSQL', 'Microservicios', 'AWS', 'Python'],
+  },
+  {
+    id: 'seccion-15',
+    role: 'Desarrollador Fullstack',
+    company: 'SECCIÓN 15',
+    start: 'Mayo 2022',
+    end: 'Julio 2023',
+    summary: 'Desarrollo fullstack de plataformas web y módulos para sitios existentes.',
+    highlights: [
+      'Integración de módulos en páginas web basadas en PHP, jQuery, DataTables y Bootstrap, mejorando rendimiento y mantenibilidad.',
+      'Desarrollo de plataformas web con React, Express, Node.js y MongoDB, incluyendo gestión de correos, reconocimiento facial en vivo y consumo de APIs en Google Cloud.',
+    ],
+    stack: [
+      'JavaScript',
+      'NodeJS',
+      'PHP',
+      'ReactJS',
+      'MySQL',
+      'ExpressJS',
+      'Laravel',
+      'HTML',
+      'GCP',
+      'Python',
+      'AWS',
+    ],
+  },
+  {
+    id: 'gesdes',
+    role: 'Becario de Desarrollo Fullstack',
+    company: 'GESDES',
+    start: 'Octubre 2021',
+    end: 'Enero 2022',
+    summary: 'Becario de desarrollo fullstack en mantenimiento de plataformas y bases de datos.',
+    highlights: [
+      'Mantenimiento de plataformas existentes desarrolladas en CodeIgniter4 y Laravel 8.',
+      'Administración de bases de datos con MySQL y PostgreSQL.',
+    ],
+    stack: ['CodeIgniter', 'Laravel', 'MySQL', 'PostgreSQL'],
   },
 ]
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Languages',
-    skills: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'SQL'],
+    title: 'Lenguajes',
+    skills: ['JavaScript', 'TypeScript', 'PHP', 'HTML', 'CSS'],
   },
   {
-    title: 'Frameworks & libraries',
-    skills: ['React', 'Next.js', 'Vue', 'Node.js', 'Express', 'GraphQL'],
-  },
-  {
-    title: 'Tooling & testing',
-    skills: ['Vite', 'Vitest', 'Playwright', 'ESLint', 'GitHub Actions', 'Docker'],
-  },
-  {
-    title: 'Craft',
+    title: 'Frameworks',
     skills: [
-      'Design systems',
-      'Accessibility',
-      'Responsive design',
-      'Performance',
-      'Figma',
-      'Prototyping',
+      'React',
+      'CodeIgniter',
+      'Laravel',
+      'ExpressJS',
+      'Bootstrap',
+      'LitElement',
+      'NodeJS',
+      'NestJS',
+      'NextJS',
     ],
+  },
+  {
+    title: 'Herramientas de desarrollo',
+    skills: ['Jira', 'Postman', 'Insomnia', 'Bruno', 'AWS', 'GCP'],
+  },
+  {
+    title: 'Control de versiones',
+    skills: ['Git', 'Bitbucket', 'GitHub'],
+  },
+  {
+    title: 'Metodologías ágiles',
+    skills: ['SCRUM'],
+  },
+  {
+    title: 'Idiomas',
+    skills: ['Español nativo', 'Inglés B2'],
   },
 ]
 
 export const projects: Project[] = [
   {
-    id: 'pulse',
-    title: 'Pulse',
+    id: 'android-react',
+    title: 'Aplicaciones híbridas Android-React',
     description:
-      'A real-time analytics dashboard with live charts, saved views, and shareable reports. Built for teams that want signals without the spreadsheet archaeology.',
-    year: '2024',
-    tags: ['React', 'TypeScript', 'WebSocket', 'D3'],
-    url: 'https://github.com/jordanavery/pulse',
+      'Desarrollo de módulos frontend y componentes basados en JavaScript y TypeScript para una plataforma híbrida montada sobre un WebView de Android, incluyendo consumo e implementación de APIs privadas y públicas.',
+    tags: ['JavaScript', 'TypeScript', 'Android', 'WebView', 'APIs'],
   },
   {
-    id: 'atlas',
-    title: 'Atlas UI',
+    id: 'ventas',
+    title: 'Plataforma de ventas con gestión de usuarios',
     description:
-      'An open-source component library built on accessible primitives, with themed tokens, Storybook docs, and an opinionated approach to composition.',
-    year: '2023',
-    tags: ['React', 'Radix UI', 'Storybook', 'a11y'],
-    url: 'https://github.com/jordanavery/atlas-ui',
+      'Creación de nuevos módulos basados en PHP y HTML con Bootstrap, incorporando elementos interactivos orientados a la experiencia del cliente.',
+    tags: ['PHP', 'HTML', 'Bootstrap'],
   },
   {
-    id: 'trailmap',
-    title: 'Trailmap',
+    id: 'votaciones',
+    title: 'Plataforma de votaciones en tiempo real',
     description:
-      'A hiking route planner that stitches together open map data, elevation profiles, and offline-friendly exports for the trail.',
-    year: '2022',
-    tags: ['Next.js', 'Mapbox', 'PostgreSQL'],
-    url: 'https://github.com/jordanavery/trailmap',
-  },
-  {
-    id: 'scribble',
-    title: 'Scribble',
-    description:
-      'A local-first collaborative notes editor with offline persistence, presence, and a small plugin API for custom blocks.',
-    year: '2021',
-    tags: ['React', 'Yjs', 'IndexedDB'],
-    url: 'https://github.com/jordanavery/scribble',
-  },
-]
-
-export const socials: SocialLink[] = [
-  {
-    label: 'GitHub',
-    handle: '@jordanavery',
-    href: 'https://github.com/jordanavery',
-    icon: 'github',
-  },
-  {
-    label: 'LinkedIn',
-    handle: 'in/jordanavery',
-    href: 'https://www.linkedin.com/in/jordanavery',
-    icon: 'linkedin',
+      'Planeación, desarrollo e implementación de plataforma con frontend en React y backend en ExpressJS, consumo de servicios de GCP y reconocimiento facial en tiempo real.',
+    tags: ['React', 'ExpressJS', 'GCP', 'Reconocimiento facial'],
   },
 ]

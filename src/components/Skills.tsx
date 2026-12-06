@@ -6,9 +6,9 @@ export function Skills() {
     <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="container">
         <SectionHeading
-          eyebrow="03 — Skills"
-          title="Tools I reach for"
-          description="The stack I know well, plus the craft skills that shape how I work."
+          eyebrow="03 — Habilidades"
+          title="Habilidades técnicas"
+          description="Lenguajes, frameworks y herramientas de mi stack."
           titleId="skills-title"
         />
 

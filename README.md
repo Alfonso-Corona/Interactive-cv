@@ -26,11 +26,10 @@ Vite serves the app at `http://localhost:5173` by default.
 
 ## Editing the content
 
-Edit [`src/data/cv.ts`](src/data/cv.ts) to change the profile, work history, skills, projects, and
-social links.
+Edit [`src/data/cv.ts`](src/data/cv.ts) to change the profile, work history, skills, projects,
+education, and contact details.
 
-The repo ships sample content and placeholder links. Replace the email, social handles, and project
-URLs before you publish.
+The source PDF, `Alfonso_Corona_CV_ES.pdf`, stays out of Git. You can find it in `.gitignore`.
 
 ## Scripts
 

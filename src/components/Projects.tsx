@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react'
 import { projects } from '../data/cv'
 import { SectionHeading } from './SectionHeading'
-import { ArrowUpRightIcon } from './icons'
 
-const ALL = 'All'
+const ALL = 'Todos'
 
 export function Projects() {
   const [filter, setFilter] = useState(ALL)
@@ -20,13 +19,13 @@ export function Projects() {
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
         <SectionHeading
-          eyebrow="04 — Projects"
-          title="Selected work"
-          description="A mix of product work and side projects. Filter by technology to narrow things down."
+          eyebrow="04 — Proyectos"
+          title="Proyectos destacados"
+          description="Aplicaciones y plataformas que he desarrollado. Filtra por tecnología para explorar."
           titleId="projects-title"
         />
 
-        <div className="filters" role="group" aria-label="Filter projects by technology">
+        <div className="filters" role="group" aria-label="Filtrar proyectos por tecnología">
           {tags.map((tag) => (
             <button
               key={tag}
@@ -43,41 +42,21 @@ export function Projects() {
         <div className="project-grid" key={filter}>
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.id}>
-              <div className="project-top">
-                <h3>{project.title}</h3>
-                <span className="project-year">{project.year}</span>
-              </div>
-
+              <h3>{project.title}</h3>
               <p>{project.description}</p>
-
-              <div className="project-footer">
-                <ul className="chip-list">
-                  {project.tags.map((tag) => (
-                    <li className="chip" key={tag}>
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
-                {project.url && (
-                  <a
-                    className="project-link"
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`View ${project.title}`}
-                  >
-                    View
-                    <ArrowUpRightIcon />
-                  </a>
-                )}
-              </div>
+              <ul className="chip-list">
+                {project.tags.map((tag) => (
+                  <li className="chip" key={tag}>
+                    {tag}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
 
         {visibleProjects.length === 0 && (
-          <p className="empty-state">No projects match that filter.</p>
+          <p className="empty-state">No hay proyectos con ese filtro.</p>
         )}
       </div>
     </section>

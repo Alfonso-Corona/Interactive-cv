@@ -10,9 +10,9 @@ export function Experience() {
     <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container">
         <SectionHeading
-          eyebrow="02 — Experience"
-          title="Where I've worked"
-          description="A few roles that shaped how I build products. Expand any entry for the details."
+          eyebrow="02 — Experiencia"
+          title="Experiencia laboral"
+          description="Selecciona una entrada para ver los detalles."
           titleId="experience-title"
         />
 
@@ -34,14 +34,11 @@ export function Experience() {
                     >
                       <span className="exp-title">
                         <span className="exp-role">{experience.role}</span>
-                        <span className="exp-company">
-                          {experience.company} <span aria-hidden="true">·</span>{' '}
-                          {experience.location}
-                        </span>
+                        <span className="exp-company">{experience.company}</span>
                       </span>
                       <span className="exp-meta">
                         <span className="exp-period">
-                          {experience.start} — {experience.end}
+                          {experience.start} – {experience.end}
                         </span>
                         <ChevronDownIcon className="chevron" />
                       </span>
@@ -65,7 +62,10 @@ export function Experience() {
                           ))}
                         </ul>
 
-                        <ul className="stack" aria-label={`${experience.company} tech stack`}>
+                        <ul
+                          className="stack"
+                          aria-label={`${experience.company}: tecnologías`}
+                        >
                           {experience.stack.map((tech) => (
                             <li className="chip" key={tech}>
                               {tech}
