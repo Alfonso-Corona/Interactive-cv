@@ -27,7 +27,7 @@ export type Project = {
 }
 
 export const profile = {
-  name: 'Alfonso Corona Ramírez',
+  name: 'Alfonso Corona Ramirez',
   displayName: 'Alfonso Corona',
   initials: 'AC',
   role: 'Desarrollador Full Stack',
@@ -46,6 +46,19 @@ export const stats = [
   { value: '5', label: 'Años de experiencia' },
   { value: '5', label: 'Empresas' },
   { value: '3', label: 'Proyectos destacados' },
+]
+
+export const profileBullets = [
+  'Desarrollador Full Stack con 5 años de experiencia en desarrollo web.',
+  'Especializado en la creación de experiencias digitales excepcionales con HTML, CSS, JavaScript, TypeScript, React, PHP y LitElement.',
+  'Experiencia en el sector bancario.',
+  'Apasionado por colaborar en proyectos creativos y multidisciplinarios, enfocado en soluciones innovadoras que promuevan la usabilidad, accesibilidad y estética web.',
+  'Comprometido con la mejora continua y la adopción de las últimas tecnologías para contribuir a un entorno digital funcional y atractivo.',
+]
+
+export const certifications = [
+  { name: 'Scrum Team Member', issuer: 'Scrum.org' },
+  { name: 'LitElement', issuer: 'Web Components Development' },
 ]
 
 export const facts = [
@@ -174,7 +187,7 @@ export const experiences: Experience[] = [
 export const skillGroups: SkillGroup[] = [
   {
     title: 'Lenguajes',
-    skills: ['JavaScript', 'TypeScript', 'PHP', 'HTML', 'CSS'],
+    skills: ['JavaScript', 'TypeScript', 'PHP', 'HTML'],
   },
   {
     title: 'Frameworks',

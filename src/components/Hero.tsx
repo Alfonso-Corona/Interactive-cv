@@ -1,7 +1,28 @@
+import { useState } from 'react'
 import { profile, stats } from '../data/cv'
-import { ArrowDownIcon, MailIcon, PhoneIcon, PrinterIcon } from './icons'
+import { downloadCv } from '../lib/downloadCv'
+import { ArrowDownIcon, DownloadIcon, MailIcon, PhoneIcon } from './icons'
+
+type DownloadState = 'idle' | 'working' | 'error'
 
 export function Hero() {
+  const [downloadState, setDownloadState] = useState<DownloadState>('idle')
+
+  async function handleDownload() {
+    if (downloadState === 'working') return
+
+    setDownloadState('working')
+
+    try {
+      await downloadCv()
+      setDownloadState('idle')
+    } catch (error) {
+      console.error('No se pudo generar el PDF', error)
+      setDownloadState('error')
+      window.setTimeout(() => setDownloadState('idle'), 3000)
+    }
+  }
+
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="container hero-grid">
@@ -24,10 +45,24 @@ export function Hero() {
               Ver proyectos
               <ArrowDownIcon />
             </a>
-            <button type="button" className="button ghost" onClick={() => window.print()}>
-              <PrinterIcon />
-              Descargar CV
+            <button
+              type="button"
+              className="button ghost"
+              onClick={handleDownload}
+              disabled={downloadState === 'working'}
+              aria-busy={downloadState === 'working'}
+            >
+              <DownloadIcon />
+              {downloadState === 'working'
+                ? 'Generando PDF…'
+                : downloadState === 'error'
+                  ? 'Error, intenta de nuevo'
+                  : 'Descargar CV'}
             </button>
+            <span className="visually-hidden" role="status" aria-live="polite">
+              {downloadState === 'working' && 'Generando PDF.'}
+              {downloadState === 'error' && 'No se pudo generar el PDF. Intenta de nuevo.'}
+            </span>
           </div>
 
           <div className="stats">
