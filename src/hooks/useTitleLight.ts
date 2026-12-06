@@ -22,7 +22,6 @@ export function useTitleLight<T extends HTMLElement>() {
         y: 28,
         opacity: 0,
         rotateX: -40,
-        filter: 'blur(10px)',
         duration: 0.9,
         stagger: 0.14,
         ease: 'power3.out',

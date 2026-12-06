@@ -4,21 +4,21 @@ export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'cv-theme'
 const THEME_COLORS: Record<Theme, string> = {
-  light: '#f7f8fb',
-  dark: '#0b0e14',
+  light: '#eef2ff',
+  dark: '#05060f',
 }
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
 
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (stored === 'light' || stored === 'dark') return stored
   } catch {
-    // Ignore storage errors (e.g. private browsing) and use system preference.
+    // Ignore storage errors (e.g. private browsing) and use the default theme.
   }
 
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'dark'
 }
 
 export function useTheme() {

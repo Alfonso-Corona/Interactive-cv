@@ -12,6 +12,7 @@ with light and dark themes and a generated PDF.
 - Copy-email button with confirmation text
 - Download CV button that generates a two-page A4 PDF in the browser
 - GSAP light effects on the hero title: entrance animation, moving gradient, glow, and sparkles
+- Space theme with a starfield, drifting nebulas, glass panels, and cyan and violet accents
 - Responsive layout, keyboard controls, and reduced-motion support
 
 ## Getting started
@@ -24,13 +25,6 @@ npm run dev
 ```
 
 Vite serves the app at `http://localhost:5173` by default.
-
-## Editing the content
-
-Edit [`src/data/cv.ts`](src/data/cv.ts) to change the profile, work history, skills, projects,
-education, and contact details.
-
-The source PDF, `Alfonso_Corona_CV_ES.pdf`, stays out of Git. You can find it in `.gitignore`.
 
 ## Scripts
 
@@ -66,14 +60,22 @@ src/
     ├── Contact.tsx
     ├── Footer.tsx
     ├── SectionHeading.tsx
+    ├── SpaceBackdrop.tsx    # Starfield and nebula layers
     └── icons.tsx
 ```
 
 ## Theming
 
+The site ships with a space theme. Dark mode uses a deep-space palette with a starfield, drifting
+nebulas, cyan and violet accents, and glass panels. Light mode keeps the same layout on a pale lunar
+palette.
+
+Dark mode is the default for new visitors. The toggle in the header switches modes and stores the
+choice in `localStorage`.
+
 Define colors as CSS custom properties at the top of `src/index.css` under `:root` and
-`[data-theme="dark"]`. Change `--accent`, `--bg`, `--surface`, and related tokens to change the look
-of the page.
+`[data-theme="dark"]`. Change `--accent`, `--bg`, `--surface`, `--star`, and related tokens to change
+the look of the page. The starfield and nebula layers live in `src/components/SpaceBackdrop.tsx`.
 
 ## Downloading the PDF
 

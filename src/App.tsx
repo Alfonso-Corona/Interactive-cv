@@ -9,6 +9,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
+import { SpaceBackdrop } from './components/SpaceBackdrop'
 
 const SECTION_IDS = navItems.map((item) => item.id)
 
@@ -18,6 +19,7 @@ export default function App() {
 
   return (
     <>
+      <SpaceBackdrop />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
