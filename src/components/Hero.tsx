@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { profile, stats } from '../data/cv'
 import { downloadCv } from '../lib/downloadCv'
+import { useTitleLight } from '../hooks/useTitleLight'
 import { ArrowDownIcon, DownloadIcon, MailIcon, PhoneIcon } from './icons'
 
 type DownloadState = 'idle' | 'working' | 'error'
 
 export function Hero() {
   const [downloadState, setDownloadState] = useState<DownloadState>('idle')
+  const titleRef = useTitleLight<HTMLDivElement>()
 
   async function handleDownload() {
     if (downloadState === 'working') return
@@ -32,11 +34,18 @@ export function Hero() {
             5 años de experiencia
           </p>
 
-          <h1 id="hero-title">
-            Hola, soy <span className="gradient-text">{profile.displayName}</span>.
-            <br />
-            {profile.role}.
-          </h1>
+          <div className="hero-title" ref={titleRef}>
+            <span className="title-aura" aria-hidden="true" />
+            <h1 id="hero-title">
+              <span className="title-line">
+                Hola, soy <span className="gradient-text">{profile.displayName}</span>.
+              </span>{' '}
+              <span className="title-line">{profile.role}.</span>
+            </h1>
+            <span className="title-spark title-spark-1" aria-hidden="true" />
+            <span className="title-spark title-spark-2" aria-hidden="true" />
+            <span className="title-spark title-spark-3" aria-hidden="true" />
+          </div>
 
           <p className="lead">{profile.tagline}</p>
 

@@ -11,6 +11,7 @@ with light and dark themes and a generated PDF.
 - Project filters by technology
 - Copy-email button with confirmation text
 - Download CV button that generates a two-page A4 PDF in the browser
+- GSAP light effects on the hero title: entrance animation, moving gradient, glow, and sparkles
 - Responsive layout, keyboard controls, and reduced-motion support
 
 ## Getting started
@@ -49,7 +50,8 @@ src/
 ├── data/cv.ts              # CV content and types
 ├── hooks/
 │   ├── useTheme.ts         # Theme state and persistence
-│   └── useScrollSpy.ts     # Active section for the nav
+│   ├── useScrollSpy.ts     # Active section for the nav
+│   └── useTitleLight.ts    # GSAP light effects for the hero title
 ├── lib/
 │   └── downloadCv.tsx      # Builds the PDF blob and starts the download
 ├── pdf/
